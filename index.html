@@ -140,29 +140,36 @@
       </section>
 
       <section class="progress-section page-wrap" id="progress" aria-labelledby="progress-title">
-        <div class="section-heading progress-heading">
-          <div><div class="eyebrow">YOUR LEARNING JOURNEY</div><h2 id="progress-title">Your growth, <span>in full colour.</span></h2></div>
-          <p>Every small session adds up. See your rhythm, celebrate your wins and choose your next step.</p>
-        </div>
-        <div class="dashboard-hero">
-          <div class="streak-panel">
-            <div class="streak-orbit" aria-hidden="true"><span>✦</span></div>
-            <div class="streak-copy"><span class="dashboard-kicker">YOUR CURRENT STREAK</span><div class="streak-number"><strong id="metric-streak">0</strong><span>days</span></div><p id="streak-message">Your next chapter starts with one small session.</p><span class="streak-footnote">Consistency over perfection ✳</span></div>
+        <div class="dashboard-shell">
+          <div class="dashboard-topline"><span><i class="dashboard-live-dot"></i> LEARNVERSE / YOUR SPACE</span><span class="dashboard-edition">LEARNER CONTROL ROOM <b>01</b></span></div>
+          <div class="dashboard-intro">
+            <div><div class="eyebrow">THE WORK YOU PUT IN, MADE VISIBLE</div><h2 id="progress-title">Your learning, <span>in motion.</span></h2><p>Build your rhythm. Notice your progress. Keep becoming.</p></div>
+            <a class="dashboard-jump" href="#lesson-library">Choose your next lesson <span>↗</span></a>
           </div>
-          <div class="dashboard-quote"><span class="dashboard-kicker">A NOTE TO YOUR FUTURE SELF</span><p>“A little progress each day adds up to big results.”</p><span>Keep showing up. You’re building a skill for life.</span><div class="quote-decoration" aria-hidden="true">✳</div></div>
+          <div class="dashboard-command-grid">
+            <article class="streak-panel">
+              <div class="streak-panel-top"><span class="dashboard-kicker">CONSISTENCY IS YOUR SUPERPOWER</span><span class="streak-chip">✦ DAILY RITUAL</span></div>
+              <div class="streak-main"><div class="streak-copy"><div class="streak-number"><strong id="metric-streak">0</strong><span>DAY STREAK</span></div><p id="streak-message">Your next chapter starts with one small session.</p></div><div class="streak-orbit" aria-hidden="true"><span>✳</span></div></div>
+              <div class="streak-panel-bottom"><span>SHOW UP FOR YOUR FUTURE SELF</span><span>01 — KEEP GOING</span></div>
+            </article>
+            <article class="dashboard-focus">
+              <span class="dashboard-kicker">A THOUGHT TO CARRY</span><div class="focus-mark">“</div><p>Fluency is built in the moments when you choose to keep going.</p><span class="focus-signoff">ONE SESSION AT A TIME <b>✦</b></span>
+              <div class="focus-lines" aria-hidden="true"></div>
+            </article>
+          </div>
+          <div class="dashboard-stat-grid">
+            <article class="dashboard-stat"><span class="metric-label">01 / QUESTIONS</span><strong id="metric-answered">0</strong><span class="metric-note">Attempts make progress.</span><span class="stat-index">↗</span></article>
+            <article class="dashboard-stat"><span class="metric-label">02 / ACCURACY</span><strong id="metric-accuracy">0%</strong><span class="metric-note">Clarity grows with practice.</span><span class="stat-index">◎</span></article>
+            <article class="dashboard-stat"><span class="metric-label">03 / LESSONS</span><strong id="metric-lessons">0</strong><span class="metric-note">Ideas turned into skills.</span><span class="stat-index">✳</span></article>
+            <article class="dashboard-stat"><span class="metric-label">04 / PRACTICE SETS</span><strong id="metric-completed">0</strong><span class="metric-note">Small wins, stacked up.</span><span class="stat-index">✦</span></article>
+          </div>
+          <div class="dashboard-insights">
+            <article class="dashboard-card weekly-card"><div class="dashboard-card-heading"><div><span class="dashboard-kicker">YOUR WEEK IN REVIEW</span><h3>Momentum, day by day.</h3></div><span class="weekly-total" id="weekly-total">0 active days</span></div><div class="weekly-chart" id="weekly-chart" aria-label="Learning activity over the last seven days"></div><p class="chart-caption">Your activity is counted when you answer a question or finish a lesson.</p></article>
+            <article class="dashboard-card achievements-card"><div class="dashboard-card-heading"><div><span class="dashboard-kicker">UNLOCK YOUR POTENTIAL</span><h3>Milestones.</h3></div><span class="achievement-count" id="achievement-count">0 / 5</span></div><div class="achievement-list" id="achievement-list"></div></article>
+          </div>
+          <article class="dashboard-card paths-card"><div class="dashboard-card-heading"><div><span class="dashboard-kicker">THREE WAYS TO GROW</span><h3>Your learning universe.</h3></div><span class="path-card-note">GENERAL · ACADEMIC · NATURAL</span></div><div id="path-progress-list"></div></article>
+          <p class="privacy-note">Your progress is saved in this browser on this device. It is not synced across devices. Clearing browser data may erase it.</p>
         </div>
-        <div class="dashboard-metrics">
-          <article class="dashboard-stat"><span class="stat-icon stat-icon-leaf">✎</span><span class="metric-label">QUESTIONS ANSWERED</span><strong id="metric-answered">0</strong><span class="metric-note">Every attempt counts</span></article>
-          <article class="dashboard-stat"><span class="stat-icon stat-icon-lilac">◎</span><span class="metric-label">ACCURACY</span><strong id="metric-accuracy">0%</strong><span class="metric-note">Learn from every answer</span></article>
-          <article class="dashboard-stat"><span class="stat-icon stat-icon-peach">✓</span><span class="metric-label">LESSONS COMPLETED</span><strong id="metric-lessons">0</strong><span class="metric-note">Knowledge in action</span></article>
-          <article class="dashboard-stat"><span class="stat-icon stat-icon-yellow">⚑</span><span class="metric-label">PRACTICE SETS</span><strong id="metric-completed">0</strong><span class="metric-note">Small wins add up</span></article>
-        </div>
-        <div class="dashboard-lower">
-          <article class="dashboard-card weekly-card"><div class="dashboard-card-heading"><div><span class="dashboard-kicker">YOUR RHYTHM</span><h3>Last 7 days</h3></div><span class="weekly-total" id="weekly-total">0 active days</span></div><div class="weekly-chart" id="weekly-chart" aria-label="Learning activity over the last seven days"></div><p class="chart-caption">A day counts when you answer a question or complete a lesson.</p></article>
-          <article class="dashboard-card achievements-card"><div class="dashboard-card-heading"><div><span class="dashboard-kicker">MILESTONES</span><h3>Little wins, big energy.</h3></div><span class="achievement-count" id="achievement-count">0 / 5</span></div><div class="achievement-list" id="achievement-list"></div></article>
-        </div>
-        <article class="dashboard-card paths-card"><div class="dashboard-card-heading"><div><span class="dashboard-kicker">WHERE YOU’RE GROWING</span><h3>Your learning paths</h3></div><span class="path-card-note">All three paths, one journey</span></div><div id="path-progress-list"></div></article>
-        <p class="privacy-note">Your progress is saved in this browser on this device. It is not synced across devices. Clearing browser data may erase it.</p>
       </section>
 
       <section class="practice-section" id="practice" aria-labelledby="practice-title">
