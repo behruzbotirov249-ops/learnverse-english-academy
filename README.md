@@ -16,4 +16,4 @@ Open `index.html` in a browser, or serve this directory with any static file ser
 
 ## Deployment
 
-The GitHub Actions workflow in `.github/workflows/pages.yml` publishes the site to GitHub Pages when changes are pushed to `main`. Enable GitHub Pages with **GitHub Actions** as the build and deployment source in the repository settings if it is not already enabled.
+The GitHub Actions workflow in `.github/workflows/pages.yml` publishes the site to GitHub Pages when changes are pushed to `main`. Before the first deployment, open **Settings → Pages** and choose **GitHub Actions** as the build and deployment source. Then rerun the failed Pages workflow or push another change to `main`.
