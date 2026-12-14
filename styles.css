@@ -344,3 +344,70 @@ h1, h2, h3, p { margin-top: 0; }
 .lesson-complete { margin-top:14px; padding:11px 16px; border:0; border-radius:8px; background:var(--ink); color:#fff; cursor:pointer; font-weight:700; }
 .lesson-complete:disabled { background:#e6e9e1; color:#667064; cursor:default; }
 @media (prefers-reduced-motion: reduce) { .lesson-card { transition:none; } }
+
+
+/* Learner dashboard 2.0 — editorial cards, streak and weekly rhythm */
+.dashboard-hero { display:grid; grid-template-columns:1.08fr .92fr; gap:14px; margin:26px 0 14px; }
+.streak-panel,.dashboard-quote { position:relative; min-height:205px; overflow:hidden; border-radius:17px; }
+.streak-panel { display:flex; align-items:center; gap:24px; padding:26px 30px; background:#26352e; color:#f7f8f1; }
+.streak-orbit { width:112px; height:112px; flex:0 0 auto; display:grid; place-items:center; border:1px solid #d0ed9b66; border-radius:50%; color:#d2ef9b; font-size:47px; box-shadow:0 0 0 12px #d0ed9b12,0 0 0 24px #d0ed9b09; }
+.dashboard-kicker { display:block; color:#87927f; font-size:9px; font-weight:800; letter-spacing:1.15px; }
+.streak-copy .dashboard-kicker { color:#c3d1b5; }
+.streak-number { display:flex; align-items:baseline; gap:8px; margin:8px 0 2px; }
+.streak-number strong { color:#d5f19f; font-size:55px; line-height:1; letter-spacing:-3px; }
+.streak-number span { color:#e5ebdd; font-size:14px; }
+.streak-copy p { max-width:290px; margin:8px 0 12px; color:#e2e8dc; font-size:12px; line-height:1.5; }
+.streak-footnote { color:#aebca6; font-size:10px; }
+.dashboard-quote { display:flex; flex-direction:column; justify-content:center; padding:26px 29px; background:#e9efdF; color:#344239; }
+.dashboard-quote > p { position:relative; z-index:1; max-width:310px; margin:15px 0 10px; font-family:Georgia,serif; font-size:22px; line-height:1.35; }
+.dashboard-quote > span:last-of-type { position:relative; z-index:1; color:#71806c; font-size:11px; }
+.quote-decoration { position:absolute; right:17px; bottom:-30px; color:#cbdcaf; font-size:130px; }
+.dashboard-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
+.dashboard-stat,.dashboard-card { border:1px solid #e5e9df; border-radius:14px; background:#fff; }
+.dashboard-stat { min-width:0; padding:19px; }
+.stat-icon { width:31px; height:31px; display:grid; place-items:center; margin-bottom:16px; border-radius:9px; font-size:15px; }
+.stat-icon-leaf { background:#edf4df; color:#718f3d; }
+.stat-icon-lilac { background:#efecf8; color:#8277aa; }
+.stat-icon-peach { background:#f8eee7; color:#b17c5d; }
+.stat-icon-yellow { background:#f8f2df; color:#9d8640; }
+.dashboard-stat .metric-label { min-height:25px; font-size:8px; line-height:1.4; }
+.dashboard-stat strong { display:block; margin:6px 0 3px; color:#26352e; font-size:31px; letter-spacing:-1px; }
+.dashboard-stat .metric-note { color:#899187; font-size:9px; }
+.dashboard-lower { display:grid; grid-template-columns:1.05fr .95fr; gap:14px; margin-bottom:14px; }
+.dashboard-card { min-width:0; padding:22px; }
+.dashboard-card-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.dashboard-card-heading h3 { margin:5px 0 0; color:#2f3d34; font-size:18px; letter-spacing:-.5px; }
+.weekly-total,.achievement-count,.path-card-note { color:#879182; font-size:10px; }
+.weekly-chart { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:10px; height:125px; margin-top:18px; }
+.week-day { display:flex; min-width:0; flex-direction:column; align-items:center; gap:5px; }
+.week-bar-wrap { width:100%; height:88px; display:flex; align-items:flex-end; justify-content:center; padding:0 5px; border-radius:7px; background:#f4f6f0; }
+.week-bar { width:100%; max-width:24px; min-height:4px; border-radius:5px 5px 3px 3px; background:#b9d58b; transition:height .25s ease; }
+.week-bar.is-today { background:#34473b; }
+.week-day-label { color:#818b7f; font-size:9px; text-transform:uppercase; }
+.week-day-count { color:#59675b; font-size:9px; font-weight:700; }
+.chart-caption { margin:13px 0 0; color:#929a90; font-size:9px; line-height:1.5; }
+.achievement-list { display:grid; gap:9px; margin-top:15px; }
+.achievement-item { display:flex; align-items:center; gap:10px; min-width:0; padding:8px 10px; border:1px solid #edf0e9; border-radius:9px; background:#fafbf9; opacity:.58; }
+.achievement-item.is-earned { border-color:#dce8c9; background:#f4f8ed; opacity:1; }
+.achievement-icon { width:30px; height:30px; display:grid; flex:0 0 auto; place-items:center; border-radius:8px; background:#fff; font-size:15px; }
+.achievement-copy { display:grid; min-width:0; gap:2px; }
+.achievement-copy strong { color:#455246; font-size:10px; }
+.achievement-copy small { overflow:hidden; color:#879184; font-size:9px; text-overflow:ellipsis; white-space:nowrap; }
+.achievement-status { margin-left:auto; color:#729446; font-weight:800; }
+.paths-card { margin-bottom:0; }
+.paths-card #path-progress-list { margin-top:18px; }
+@media(max-width:760px) {
+ .dashboard-hero { grid-template-columns:1fr; }
+ .dashboard-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .dashboard-lower { grid-template-columns:1fr; }
+}
+@media(max-width:480px) {
+ .streak-panel { gap:18px; padding:22px 19px; }
+ .streak-orbit { width:76px; height:76px; font-size:34px; box-shadow:0 0 0 8px #d0ed9b12,0 0 0 16px #d0ed9b09; }
+ .streak-number strong { font-size:45px; }
+ .dashboard-quote { min-height:165px; padding:22px; }
+ .dashboard-stat { padding:14px; }
+ .dashboard-stat strong { font-size:27px; }
+ .dashboard-card { padding:17px; }
+ .weekly-chart { gap:6px; }
+}
