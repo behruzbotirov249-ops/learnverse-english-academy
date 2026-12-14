@@ -249,3 +249,37 @@ h1, h2, h3, p { margin-top: 0; }
   .progress-paths { grid-column: 1 / -1; padding: 17px; }
   .progress-paths-heading { flex-wrap: wrap; }
 }
+
+
+/* Daily learning studio: vocabulary and speaking */
+.studio-section { padding-top: 76px; padding-bottom: 78px; }
+.studio-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.studio-card { min-width:0; padding:25px; border:1px solid #e4e9dd; border-radius:13px; background:#fff; }
+.vocabulary-card { background:#eef3e5; }
+.speaking-card { background:#f2eff9; border-color:#e6e0f2; }
+.studio-card-top { display:flex; align-items:center; justify-content:space-between; }
+.studio-kicker { color:#78866f; font-size:9px; font-weight:800; letter-spacing:1.1px; }
+.studio-symbol { color:#8eaf5c; font-size:22px; }
+.speaking-card .studio-symbol { color:#8578b4; }
+.word-date { margin-top:25px; color:#7d8976; font-size:8px; font-weight:800; letter-spacing:.8px; }
+.studio-card h3 { margin:9px 0 5px; color:#26332e; font-family:"Segoe UI",Arial,sans-serif; font-size:28px; letter-spacing:-1px; line-height:1.2; }
+.word-pronunciation { margin:0 0 14px; color:#778273; font-size:11px; }
+.word-definition { margin:0 0 15px; color:#435044; font-size:13px; line-height:1.6; }
+.word-example { padding:12px 14px; border-left:3px solid #9abb67; border-radius:0 7px 7px 0; background:#ffffff9c; color:#56634f; font-size:11px; line-height:1.6; }
+.word-actions,.speaking-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:17px; }
+.studio-button { min-height:38px; padding:0 13px; border:1px solid #7d9c54; border-radius:7px; background:#344239; color:white; cursor:pointer; font-size:10px; font-weight:700; }
+.studio-button-light { border-color:#d9e0d0; background:#fff; color:#455242; }
+.studio-button:hover { transform:translateY(-1px); }
+.saved-count { margin:14px 0 0; color:#7f8a79; font-size:9px; }
+.speaking-card .word-date { color:#8379a6; }
+.speaking-card h3 { max-width:390px; margin-top:14px; font-size:23px; }
+.speaking-instruction { margin:12px 0 0; color:#6d6685; font-size:11px; line-height:1.75; }
+.speaking-ideas { margin-top:15px; padding:14px; border:1px solid #e4def2; border-radius:8px; background:#fff; color:#55506d; font-size:10px; line-height:1.7; }
+.speaking-ideas ul { padding-left:18px; }
+.speaking-ideas p { margin:8px 0 0; }
+@media(max-width:700px) {
+ .studio-section { padding-top:54px; padding-bottom:58px; }
+ .studio-grid { grid-template-columns:1fr; gap:11px; }
+ .studio-card { padding:20px; }
+ .studio-card h3 { font-size:25px; }
+}
