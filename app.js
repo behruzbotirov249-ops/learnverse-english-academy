@@ -1,0 +1,249 @@
+const paths = {
+  general: {
+    name: "General English",
+    label: "EVERYDAY COMMUNICATION",
+    icon: "☀",
+    className: "general",
+    description: "Build confidence for conversations, errands, travel, and all the everyday moments in between.",
+    focus: "Everyday conversations · Useful grammar · Practical vocabulary",
+    exampleLabel: "At a café",
+    example: "“Could I get a cup of tea, please?”",
+    exampleNote: "A friendly, polite way to order. “Could I get…” works in cafés, shops, and other everyday situations.",
+    exercises: [
+      {
+        type: "choose one",
+        prompt: "You want to ask for directions politely. Which phrase sounds most natural?",
+        options: ["Tell me where the library is.", "Could you tell me where the library is?", "You know where library?"],
+        answer: "Could you tell me where the library is?",
+        explanation: "“Could you tell me…” is a polite, natural way to ask someone for information."
+      },
+      {
+        type: "fill in the blank",
+        prompt: "Complete the sentence with the past tense of “go”: Yesterday, we ___ to the park.",
+        placeholder: "Type one word",
+        answers: ["went"],
+        explanation: "“Go” is irregular: its past tense is “went.” So the sentence is “Yesterday, we went to the park.”"
+      },
+      {
+        type: "choose one",
+        prompt: "Your friend says, “I’m running late.” What do they mean?",
+        options: ["They are exercising.", "They are going to arrive later than planned.", "They have finished early."],
+        answer: "They are going to arrive later than planned.",
+        explanation: "“Running late” means delayed—not literally running. It’s a common phrase for being behind schedule."
+      }
+    ]
+  },
+  academic: {
+    name: "Academic English",
+    label: "STUDY & RESEARCH",
+    icon: "▤",
+    className: "academic",
+    description: "Write clearly, present ideas confidently, and use precise language in your studies.",
+    focus: "Essay structure · Clear arguments · Academic vocabulary",
+    exampleLabel: "In an essay",
+    example: "“The results suggest that sleep may affect memory.”",
+    exampleNote: "“Suggest” and “may” show careful academic reasoning: the writer describes evidence without claiming more than it proves.",
+    exercises: [
+      {
+        type: "choose one",
+        prompt: "Choose the best linking word: The sample was small; ___, the results should be treated cautiously.",
+        options: ["for example", "therefore", "meanwhile"],
+        answer: "therefore",
+        explanation: "“Therefore” introduces a result or conclusion. A small sample is the reason for treating the results cautiously."
+      },
+      {
+        type: "fill in the blank",
+        prompt: "Complete the academic phrase: “The findings ___ that further research is needed.”",
+        placeholder: "Type one word",
+        answers: ["indicate", "suggest"],
+        explanation: "“Indicate” or “suggest” introduces a conclusion supported by evidence. Both are appropriately cautious academic verbs."
+      },
+      {
+        type: "choose one",
+        prompt: "Which sentence makes a clear, evidence-based claim?",
+        options: ["Social media is bad and everyone knows it.", "The survey results indicate a link between screen time and sleep quality.", "I think phones are probably the worst thing."],
+        answer: "The survey results indicate a link between screen time and sleep quality.",
+        explanation: "This sentence identifies evidence and makes a specific, measured claim instead of relying on opinion or exaggeration."
+      }
+    ]
+  },
+  natural: {
+    name: "Natural English",
+    label: "SOUND MORE NATURAL",
+    icon: "✳",
+    className: "natural",
+    description: "Explore everyday expressions and phrasal verbs that help you understand natural, native-speaker conversation.",
+    focus: "Common expressions · Phrasal verbs · Natural rhythm",
+    exampleLabel: "Making plans",
+    example: "“Want to grab a bite after class?”",
+    exampleNote: "“Grab a bite” is an informal way to suggest getting something to eat. Try it with friends or classmates.",
+    exercises: [
+      {
+        type: "choose one",
+        prompt: "Your classmate offers to help. Which reply sounds friendly and natural?",
+        options: ["That would be great, thanks!", "I accept your assistance.", "I am in agreement to this."],
+        answer: "That would be great, thanks!",
+        explanation: "This is a warm, common way to accept an offer in conversation. The other options sound overly formal or unnatural here."
+      },
+      {
+        type: "fill in the blank",
+        prompt: "Complete this everyday expression: “I ___ what you mean.”",
+        placeholder: "Type one word",
+        answers: ["see"],
+        explanation: "“I see what you mean” is a natural way to say you understand someone’s point."
+      },
+      {
+        type: "choose one",
+        prompt: "If someone says, “Let’s catch up soon,” what do they mean?",
+        options: ["Let’s run faster together.", "Let’s talk and share news sometime.", "Let’s finish our work quickly."],
+        answer: "Let’s talk and share news sometime.",
+        explanation: "“Catch up” means to talk with someone and share what has happened since you last met."
+      }
+    ]
+  }
+};
+
+const pathGrid = document.querySelector("#path-grid");
+const questionText = document.querySelector("#question-text");
+const lessonExample = document.querySelector("#lesson-example");
+const answerArea = document.querySelector("#answer-area");
+const feedback = document.querySelector("#feedback");
+const checkButton = document.querySelector("#check-answer");
+const nextButton = document.querySelector("#next-question");
+const questionCount = document.querySelector("#question-count");
+const progressFill = document.querySelector("#progress-fill");
+const exercisePath = document.querySelector("#exercise-path");
+const exerciseType = document.querySelector("#exercise-type");
+
+let activePath = "general";
+let questionIndex = 0;
+let selectedAnswer = "";
+let hasAnswered = false;
+
+function renderPathCards() {
+  pathGrid.innerHTML = Object.entries(paths).map(([id, path]) => `
+    <button class="path-card path-card-${path.className}" type="button" data-path="${id}" aria-pressed="${id === activePath}">
+      <span class="path-card-top">
+        <span class="path-icon" aria-hidden="true">${path.icon}</span>
+        <span class="path-label">${path.label}</span>
+      </span>
+      <h3>${path.name}</h3>
+      <p>${path.description}</p>
+      <span class="path-card-footer"><span>${path.focus}</span><span aria-hidden="true">↗</span></span>
+    </button>
+  `).join("");
+
+  pathGrid.querySelectorAll("[data-path]").forEach((button) => {
+    button.addEventListener("click", () => selectPath(button.dataset.path));
+  });
+}
+
+function selectPath(pathId) {
+  activePath = pathId;
+  questionIndex = 0;
+  renderPathCards();
+  renderQuestion();
+  document.querySelector("#practice-title").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function renderQuestion() {
+  const path = paths[activePath];
+  const exercise = path.exercises[questionIndex];
+  selectedAnswer = "";
+  hasAnswered = false;
+  exercisePath.textContent = path.name.toUpperCase();
+  lessonExample.innerHTML = `
+    <div class="lesson-example-top"><span>${path.exampleLabel.toUpperCase()}</span><span class="lesson-example-icon" aria-hidden="true">✳</span></div>
+    <blockquote>${escapeHtml(path.example)}</blockquote>
+    <p>${escapeHtml(path.exampleNote)}</p>
+  `;
+  exerciseType.textContent = exercise.type.toUpperCase();
+  questionText.textContent = exercise.prompt;
+  questionCount.textContent = `${String(questionIndex + 1).padStart(2, "0")} / ${String(path.exercises.length).padStart(2, "0")}`;
+  progressFill.style.width = `${((questionIndex + 1) / path.exercises.length) * 100}%`;
+  feedback.hidden = true;
+  feedback.className = "feedback";
+  checkButton.hidden = false;
+  nextButton.hidden = true;
+
+  if (exercise.options) {
+    answerArea.innerHTML = `<div class="answer-options" role="group" aria-label="Choose your answer">${exercise.options.map((option, index) => `
+      <button class="answer-option" type="button" aria-pressed="false" data-answer="${escapeAttribute(option)}">
+        <span class="option-letter">${String.fromCharCode(65 + index)}</span>${escapeHtml(option)}
+      </button>
+    `).join("")}</div>`;
+    answerArea.querySelectorAll(".answer-option").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (hasAnswered) return;
+        selectedAnswer = button.dataset.answer;
+        answerArea.querySelectorAll(".answer-option").forEach((option) => option.setAttribute("aria-pressed", String(option === button)));
+      });
+    });
+  } else {
+    answerArea.innerHTML = `<input class="answer-input" id="answer-input" type="text" autocomplete="off" placeholder="${escapeAttribute(exercise.placeholder)}" aria-label="Your answer">`;
+    const input = answerArea.querySelector("input");
+    input.addEventListener("input", () => { selectedAnswer = input.value.trim(); });
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") checkAnswer();
+    });
+  }
+}
+
+function checkAnswer() {
+  if (hasAnswered) return;
+  const exercise = paths[activePath].exercises[questionIndex];
+  const normalized = selectedAnswer.trim().toLocaleLowerCase();
+  if (!normalized) {
+    feedback.hidden = false;
+    feedback.className = "feedback feedback-try-again";
+    feedback.innerHTML = "<strong>Choose or enter an answer first.</strong>Take your time—your next step is right here.";
+    return;
+  }
+  const acceptedAnswers = exercise.answers || [exercise.answer];
+  const correct = acceptedAnswers.some((answer) => answer.toLocaleLowerCase() === normalized);
+  hasAnswered = true;
+  feedback.hidden = false;
+  feedback.className = `feedback ${correct ? "feedback-correct" : "feedback-try-again"}`;
+  feedback.innerHTML = `<strong>${correct ? "That’s right!" : "Not quite—here’s why."}</strong>${escapeHtml(exercise.explanation)}`;
+  checkButton.hidden = true;
+  nextButton.hidden = false;
+  if (!correct && exercise.options) {
+    answerArea.querySelectorAll(".answer-option").forEach((button) => {
+      button.disabled = true;
+      if (button.dataset.answer === exercise.answer) button.setAttribute("aria-pressed", "true");
+    });
+  } else if (exercise.options) {
+    answerArea.querySelectorAll(".answer-option").forEach((button) => { button.disabled = true; });
+  }
+  const input = answerArea.querySelector("input");
+  if (input) input.disabled = true;
+}
+
+function goToNextQuestion() {
+  const path = paths[activePath];
+  if (questionIndex < path.exercises.length - 1) {
+    questionIndex += 1;
+    renderQuestion();
+    return;
+  }
+  questionIndex = 0;
+  renderQuestion();
+  feedback.hidden = false;
+  feedback.className = "feedback feedback-correct";
+  feedback.innerHTML = "<strong>Practice complete—nice work!</strong>You’ve finished this set. Take another round to make these ideas stick.";
+}
+
+function escapeHtml(value) {
+  return value.replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
+}
+
+function escapeAttribute(value) {
+  return escapeHtml(value);
+}
+
+checkButton.addEventListener("click", checkAnswer);
+nextButton.addEventListener("click", goToNextQuestion);
+renderPathCards();
+renderQuestion();
