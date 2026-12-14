@@ -359,3 +359,49 @@ document.querySelector("#new-topic").addEventListener("click", () => {
   topicIndex = (topicIndex + 1) % speakingTopics.length;
   renderTopic();
 });
+
+
+const lessonLibrary = [
+  {title:"Present simple for everyday routines",path:"general",level:"A1",skill:"Grammar",description:"Describe habits, daily schedules and facts with clear sentence patterns."},
+  {title:"Asking questions politely",path:"general",level:"A2",skill:"Speaking",description:"Use polite question forms to ask for help, directions and information."},
+  {title:"Past simple: regular and irregular verbs",path:"general",level:"A2",skill:"Grammar",description:"Talk about completed events and tell short stories about the past."},
+  {title:"Building a clear academic paragraph",path:"academic",level:"B1",skill:"Writing",description:"Write a focused topic sentence, develop support and finish with unity."},
+  {title:"Hedging language in academic writing",path:"academic",level:"B2",skill:"Writing",description:"Use cautious language to make claims that match the strength of evidence."},
+  {title:"Comparing information in a report",path:"academic",level:"B2",skill:"Writing",description:"Compare trends and categories using precise, objective language."},
+  {title:"Everyday phrasal verbs",path:"natural",level:"B1",skill:"Vocabulary",description:"Understand and use common phrasal verbs in familiar conversations."},
+  {title:"Natural ways to agree and disagree",path:"natural",level:"B1",skill:"Speaking",description:"Respond tactfully and keep a conversation moving with natural expressions."},
+  {title:"Idioms in context",path:"natural",level:"C1",skill:"Vocabulary",description:"Interpret figurative expressions and decide when they sound appropriate."}
+];
+function renderLessonLibrary() {
+  const search = document.querySelector("#lesson-search");
+  const pathFilter = document.querySelector("#lesson-path-filter");
+  const levelFilter = document.querySelector("#lesson-level-filter");
+  const grid = document.querySelector("#lesson-grid");
+  if (!search || !pathFilter || !levelFilter || !grid) return;
+  const query = search.value.trim().toLocaleLowerCase();
+  const path = pathFilter.value;
+  const level = levelFilter.value;
+  const filtered = lessonLibrary.filter(lesson => {
+    const searchable = [lesson.title, lesson.description, lesson.skill, lesson.level, lesson.path].join(" ").toLocaleLowerCase();
+    return (!query || searchable.includes(query)) && (path === "all" || lesson.path === path) && (level === "all" || lesson.level === level);
+  });
+  grid.innerHTML = filtered.map(lesson => {
+    const pathName = paths[lesson.path].name;
+    return `<article class="lesson-card">
+      <div class="lesson-card-meta"><span>${escapeHtml(pathName.toUpperCase())}</span><span>${escapeHtml(lesson.level)} · ${escapeHtml(lesson.skill.toUpperCase())}</span></div>
+      <h3>${escapeHtml(lesson.title)}</h3>
+      <p>${escapeHtml(lesson.description)}</p>
+      <div class="lesson-card-footer"><span>${escapeHtml(lesson.level)} level</span><button class="lesson-start" type="button" data-lesson-path="${lesson.path}">Try practice ↗</button></div>
+    </article>`;
+  }).join("");
+  document.querySelector("#lesson-result-count").textContent = `Showing ${filtered.length} of ${lessonLibrary.length} lessons`;
+  document.querySelector("#lesson-empty").hidden = filtered.length !== 0;
+  grid.querySelectorAll("[data-lesson-path]").forEach(button => {
+    button.addEventListener("click", () => selectPath(button.dataset.lessonPath));
+  });
+}
+
+document.querySelector("#lesson-search").addEventListener("input", renderLessonLibrary);
+document.querySelector("#lesson-path-filter").addEventListener("change", renderLessonLibrary);
+document.querySelector("#lesson-level-filter").addEventListener("change", renderLessonLibrary);
+renderLessonLibrary();
