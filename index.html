@@ -141,16 +141,28 @@
 
       <section class="progress-section page-wrap" id="progress" aria-labelledby="progress-title">
         <div class="section-heading progress-heading">
-          <div><div class="eyebrow">YOUR LEARNING JOURNEY</div><h2 id="progress-title">Progress that <span>stays with you.</span></h2></div>
-          <p>Your practice history is saved on this device, so you can pick up where you left off.</p>
+          <div><div class="eyebrow">YOUR LEARNING JOURNEY</div><h2 id="progress-title">Your growth, <span>in full colour.</span></h2></div>
+          <p>Every small session adds up. See your rhythm, celebrate your wins and choose your next step.</p>
         </div>
-        <div class="progress-dashboard" id="progress-dashboard" aria-live="polite">
-          <article class="progress-metric"><span class="metric-label">QUESTIONS ANSWERED</span><strong id="metric-answered">0</strong><span class="metric-note">Every attempt counts</span></article>
-          <article class="progress-metric"><span class="metric-label">CORRECT ANSWERS</span><strong id="metric-correct">0</strong><span class="metric-note">Knowledge in action</span></article>
-          <article class="progress-metric"><span class="metric-label">SETS COMPLETED</span><strong id="metric-completed">0</strong><span class="metric-note">Small wins add up</span></article>
-          <article class="progress-paths"><div class="progress-paths-heading"><strong>Your learning paths</strong><span>Saved on this device</span></div><div id="path-progress-list"></div></article>
+        <div class="dashboard-hero">
+          <div class="streak-panel">
+            <div class="streak-orbit" aria-hidden="true"><span>✦</span></div>
+            <div class="streak-copy"><span class="dashboard-kicker">YOUR CURRENT STREAK</span><div class="streak-number"><strong id="metric-streak">0</strong><span>days</span></div><p id="streak-message">Your next chapter starts with one small session.</p><span class="streak-footnote">Consistency over perfection ✳</span></div>
+          </div>
+          <div class="dashboard-quote"><span class="dashboard-kicker">A NOTE TO YOUR FUTURE SELF</span><p>“A little progress each day adds up to big results.”</p><span>Keep showing up. You’re building a skill for life.</span><div class="quote-decoration" aria-hidden="true">✳</div></div>
         </div>
-        <p class="privacy-note">Your progress is stored only in this browser using local storage. Clearing browser data will erase it.</p>
+        <div class="dashboard-metrics">
+          <article class="dashboard-stat"><span class="stat-icon stat-icon-leaf">✎</span><span class="metric-label">QUESTIONS ANSWERED</span><strong id="metric-answered">0</strong><span class="metric-note">Every attempt counts</span></article>
+          <article class="dashboard-stat"><span class="stat-icon stat-icon-lilac">◎</span><span class="metric-label">ACCURACY</span><strong id="metric-accuracy">0%</strong><span class="metric-note">Learn from every answer</span></article>
+          <article class="dashboard-stat"><span class="stat-icon stat-icon-peach">✓</span><span class="metric-label">LESSONS COMPLETED</span><strong id="metric-lessons">0</strong><span class="metric-note">Knowledge in action</span></article>
+          <article class="dashboard-stat"><span class="stat-icon stat-icon-yellow">⚑</span><span class="metric-label">PRACTICE SETS</span><strong id="metric-completed">0</strong><span class="metric-note">Small wins add up</span></article>
+        </div>
+        <div class="dashboard-lower">
+          <article class="dashboard-card weekly-card"><div class="dashboard-card-heading"><div><span class="dashboard-kicker">YOUR RHYTHM</span><h3>Last 7 days</h3></div><span class="weekly-total" id="weekly-total">0 active days</span></div><div class="weekly-chart" id="weekly-chart" aria-label="Learning activity over the last seven days"></div><p class="chart-caption">A day counts when you answer a question or complete a lesson.</p></article>
+          <article class="dashboard-card achievements-card"><div class="dashboard-card-heading"><div><span class="dashboard-kicker">MILESTONES</span><h3>Little wins, big energy.</h3></div><span class="achievement-count" id="achievement-count">0 / 5</span></div><div class="achievement-list" id="achievement-list"></div></article>
+        </div>
+        <article class="dashboard-card paths-card"><div class="dashboard-card-heading"><div><span class="dashboard-kicker">WHERE YOU’RE GROWING</span><h3>Your learning paths</h3></div><span class="path-card-note">All three paths, one journey</span></div><div id="path-progress-list"></div></article>
+        <p class="privacy-note">Your progress is saved in this browser on this device. It is not synced across devices. Clearing browser data may erase it.</p>
       </section>
 
       <section class="practice-section" id="practice" aria-labelledby="practice-title">
