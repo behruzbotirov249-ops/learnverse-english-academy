@@ -174,20 +174,83 @@ function saveProgress() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (error) { console.warn("Learnverse could not save progress:", error); }
   renderDashboard();
 }
+const ACTIVITY_KEY = "learnverse-activity-v1";
+function localDateKey(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+function getActivity() {
+  try {
+    const value = JSON.parse(localStorage.getItem(ACTIVITY_KEY) || "{}");
+    return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  } catch { return {}; }
+}
+let activityDays = getActivity();
+function recordLearningActivity() {
+  activityDays[localDateKey()] = (Number(activityDays[localDateKey()]) || 0) + 1;
+  const cutoff = new Date();
+  cutoff.setDate(cutoff.getDate() - 60);
+  const cutoffKey = localDateKey(cutoff);
+  activityDays = Object.fromEntries(Object.entries(activityDays).filter(([day]) => day >= cutoffKey));
+  try { localStorage.setItem(ACTIVITY_KEY, JSON.stringify(activityDays)); } catch (error) { console.warn("Could not save learning activity:", error); }
+}
+function getCurrentStreak() {
+  const today = new Date();
+  const todayKey = localDateKey(today);
+  const yesterday = new Date(today);
+  yesterday.setDate(yesterday.getDate() - 1);
+  const start = activityDays[todayKey] ? today : yesterday;
+  if (!activityDays[localDateKey(start)]) return 0;
+  let streak = 0;
+  const cursor = new Date(start);
+  while (activityDays[localDateKey(cursor)]) {
+    streak += 1;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streak;
+}
 function renderDashboard() {
   const answered = document.querySelector("#metric-answered");
   if (!answered) return;
+  const accuracy = progress.answered ? Math.round((progress.correct / progress.answered) * 100) : 0;
+  const streak = getCurrentStreak();
+  const lessonCount = completedLessons.length;
   answered.textContent = progress.answered;
-  document.querySelector("#metric-correct").textContent = progress.correct;
+  document.querySelector("#metric-accuracy").textContent = accuracy + "%";
+  document.querySelector("#metric-lessons").textContent = lessonCount;
   document.querySelector("#metric-completed").textContent = progress.completed;
+  document.querySelector("#metric-streak").textContent = streak;
+  document.querySelector("#streak-message").textContent = streak === 0 ? "Your next chapter starts with one small session." : streak === 1 ? "A lovely start. Come back tomorrow to keep it growing." : "You’ve shown up " + streak + " days in a row. Keep the rhythm!";
+  const week = [];
+  for (let offset = 6; offset >= 0; offset -= 1) {
+    const date = new Date();
+    date.setDate(date.getDate() - offset);
+    const key = localDateKey(date);
+    week.push({ key, label: date.toLocaleDateString(undefined, { weekday: "short" }).slice(0, 2), count: Number(activityDays[key]) || 0, today: offset === 0 });
+  }
+  const maxActivity = Math.max(1, ...week.map(day => day.count));
+  document.querySelector("#weekly-chart").innerHTML = week.map(day => `<div class="week-day" aria-label="${day.label}: ${day.count} learning activities"><div class="week-bar-wrap"><span class="week-bar ${day.today ? "is-today" : ""}" style="height:${day.count ? Math.max(12, (day.count / maxActivity) * 100) : 5}%"></span></div><span class="week-day-label">${day.label}</span><span class="week-day-count">${day.count || "·"}</span></div>`).join("");
+  const activeDays = week.filter(day => day.count > 0).length;
+  document.querySelector("#weekly-total").textContent = activeDays + (activeDays === 1 ? " active day" : " active days");
+  const achievements = [
+    { icon: "🌱", title: "First steps", detail: "Answer your first question", earned: progress.answered >= 1 },
+    { icon: "📚", title: "Lesson explorer", detail: "Complete 1 lesson", earned: lessonCount >= 1 },
+    { icon: "🔥", title: "On a roll", detail: "Build a 3-day streak", earned: streak >= 3 },
+    { icon: "🎯", title: "Focused learner", detail: "Answer 10 questions", earned: progress.answered >= 10 },
+    { icon: "🏆", title: "Path pioneer", detail: "Complete 3 practice sets", earned: progress.completed >= 3 }
+  ];
+  const earnedCount = achievements.filter(item => item.earned).length;
+  document.querySelector("#achievement-count").textContent = earnedCount + " / " + achievements.length;
+  document.querySelector("#achievement-list").innerHTML = achievements.map(item => `<div class="achievement-item ${item.earned ? "is-earned" : ""}"><span class="achievement-icon">${item.icon}</span><span class="achievement-copy"><strong>${item.title}</strong><small>${item.detail}</small></span><span class="achievement-status">${item.earned ? "✓" : "·"}</span></div>`).join("");
   const list = document.querySelector("#path-progress-list");
   list.innerHTML = Object.entries(paths).map(([id, path]) => {
     const item = progress.paths[id] || { answered: 0, correct: 0, completed: 0 };
-    const accuracy = item.answered ? Math.round((item.correct / item.answered) * 100) : 0;
-    return `<div class="path-progress-row"><div class="path-progress-name"><span>${escapeHtml(path.name)}</span><strong>${item.completed} sets</strong></div><div class="path-progress-track"><span style="width:${accuracy}%"></span></div><div class="path-progress-meta"><span>${item.answered} questions answered</span><span>${accuracy}% accuracy</span></div></div>`;
+    const pathAccuracy = item.answered ? Math.round((item.correct / item.answered) * 100) : 0;
+    return `<div class="path-progress-row"><div class="path-progress-name"><span>${escapeHtml(path.name)}</span><strong>${item.completed} sets</strong></div><div class="path-progress-track"><span style="width:${pathAccuracy}%"></span></div><div class="path-progress-meta"><span>${item.answered} questions answered</span><span>${pathAccuracy}% accuracy</span></div></div>`;
   }).join("");
 }
-
 function renderPathCards() {
   pathGrid.innerHTML = Object.entries(paths).map(([id, path]) => `
     <button class="path-card path-card-${path.className}" type="button" data-path="${id}" aria-pressed="${id === activePath}">
@@ -271,6 +334,14 @@ function checkAnswer() {
   const acceptedAnswers = exercise.answers || [exercise.answer];
   const correct = acceptedAnswers.some((answer) => answer.toLocaleLowerCase() === normalized);
   hasAnswered = true;
+  progress.answered += 1;
+  if (correct) progress.correct += 1;
+  const pathStats = progress.paths[activePath] || { answered: 0, correct: 0, completed: 0 };
+  pathStats.answered += 1;
+  if (correct) pathStats.correct += 1;
+  progress.paths[activePath] = pathStats;
+  recordLearningActivity();
+  saveProgress();
   feedback.hidden = false;
   feedback.className = `feedback ${correct ? "feedback-correct" : "feedback-try-again"}`;
   feedback.innerHTML = `<strong>${correct ? "That’s right!" : "Not quite—here’s why."}</strong>${escapeHtml(exercise.explanation)}`;
@@ -399,6 +470,8 @@ function openLesson(title) {
   }));
   document.querySelector("#lesson-complete").addEventListener("click",()=>{
     if(!completedLessons.includes(title)) completedLessons.push(title);
+    recordLearningActivity();
+    renderDashboard();
     try { localStorage.setItem(LESSONS_COMPLETED_KEY,JSON.stringify(completedLessons)); } catch(error) { console.warn("Could not save lesson completion",error); }
     document.querySelector("#lesson-complete").textContent="✓ Lesson completed";
     document.querySelector("#lesson-complete").disabled=true;
