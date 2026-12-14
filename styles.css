@@ -220,3 +220,32 @@ h1, h2, h3, p { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Learner progress dashboard */
+.progress-section { padding-top: 70px; padding-bottom: 76px; }
+.progress-heading { margin-bottom: 22px; }
+.progress-dashboard { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.progress-metric, .progress-paths { padding: 21px; border: 1px solid #e4e9dd; border-radius: 11px; background: #fff; }
+.metric-label { display: block; color: #7a8774; font-size: 9px; font-weight: 700; letter-spacing: 1px; }
+.progress-metric strong { display: block; margin: 12px 0 3px; color: #26332e; font-size: 34px; letter-spacing: -1.5px; }
+.metric-note { color: #879087; font-size: 10px; }
+.progress-paths { grid-column: 1 / -1; }
+.progress-paths-heading, .path-progress-name, .path-progress-meta { display: flex; justify-content: space-between; gap: 12px; }
+.progress-paths-heading { margin-bottom: 17px; color: #344239; font-size: 12px; }
+.progress-paths-heading span, .path-progress-meta { color: #879087; font-size: 9px; }
+.path-progress-row + .path-progress-row { margin-top: 17px; }
+.path-progress-name { margin-bottom: 7px; color: #46534a; font-size: 10px; }
+.path-progress-name strong { color: #7c984f; }
+.path-progress-track { height: 6px; overflow: hidden; border-radius: 10px; background: #edf1e8; }
+.path-progress-track span { display: block; height: 100%; border-radius: inherit; background: #a8cf5a; transition: width .25s ease; }
+.path-progress-meta { margin-top: 6px; }
+.privacy-note { margin: 12px 0 0; color: #879087; font-size: 9px; line-height: 1.6; }
+@media (max-width: 620px) {
+  .progress-section { padding-top: 50px; padding-bottom: 55px; }
+  .progress-dashboard { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .progress-metric { padding: 16px; }
+  .progress-metric strong { font-size: 29px; }
+  .progress-paths { grid-column: 1 / -1; padding: 17px; }
+  .progress-paths-heading { flex-wrap: wrap; }
+}
