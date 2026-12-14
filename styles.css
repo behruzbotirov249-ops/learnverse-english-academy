@@ -411,3 +411,109 @@ h1, h2, h3, p { margin-top: 0; }
  .dashboard-card { padding:17px; }
  .weekly-chart { gap:6px; }
 }
+
+
+/* Dashboard visual direction: dark editorial learning control room */
+.progress-section.page-wrap {
+  width:100%; max-width:none; margin:0; padding:72px max(32px,calc((100% - 1120px)/2)) 76px;
+  background:#101b2b; color:#f3f5ed; position:relative; overflow:hidden; isolation:isolate;
+}
+.progress-section.page-wrap::before,.progress-section.page-wrap::after { content:""; position:absolute; z-index:-1; pointer-events:none; border-radius:50%; filter:blur(2px); }
+.progress-section.page-wrap::before { width:470px;height:470px;right:-190px;top:-230px;background:radial-gradient(circle,#7567c52c 0%,transparent 70%); }
+.progress-section.page-wrap::after { width:380px;height:380px;left:-210px;bottom:-220px;background:radial-gradient(circle,#c8f36a19 0%,transparent 70%); }
+.dashboard-shell { width:min(1120px,100%); margin:0 auto; }
+.dashboard-topline { display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid #ffffff20;color:#a6b1c2;font-size:9px;font-weight:800;letter-spacing:1.5px; }
+.dashboard-topline > span:first-child { display:flex;align-items:center;gap:9px; }
+.dashboard-live-dot { width:7px;height:7px;border-radius:50%;background:#c8f36a;box-shadow:0 0 0 4px #c8f36a20; }
+.dashboard-edition b { margin-left:8px;color:#c8f36a; }
+.dashboard-intro { display:flex;align-items:flex-end;justify-content:space-between;gap:22px;padding:35px 0 25px; }
+.dashboard-intro .eyebrow { color:#a8b1c0; }
+.dashboard-intro h2 { margin:12px 0 8px;color:#f4f5ef;font-size:clamp(34px,5vw,52px);line-height:1.03;letter-spacing:-2.8px; }
+.dashboard-intro h2 span { color:#c8f36a; }
+.dashboard-intro p { margin:0;color:#a4afbf;font-size:13px; }
+.dashboard-jump { flex:0 0 auto;display:inline-flex;align-items:center;gap:20px;padding:12px 15px;border:1px solid #ffffff35;border-radius:5px;color:#f5f5ef;font-size:11px;font-weight:700;transition:background .2s,border-color .2s; }
+.dashboard-jump:hover { background:#ffffff12;border-color:#c8f36a; }
+.dashboard-jump span { color:#c8f36a;font-size:16px; }
+.dashboard-command-grid { display:grid;grid-template-columns:1.35fr .85fr;gap:13px; }
+.streak-panel { min-height:230px;display:flex;flex-direction:column;justify-content:space-between;padding:23px 26px;border-radius:7px;background:#c8f36a;color:#17251d; }
+.streak-panel-top,.streak-panel-bottom { display:flex;justify-content:space-between;align-items:center;gap:10px; }
+.streak-panel .dashboard-kicker { color:#40532b; }
+.streak-chip { padding:7px 9px;border:1px solid #60783a55;border-radius:3px;color:#40532b;font-size:8px;font-weight:800;letter-spacing:1px; }
+.streak-main { display:flex;justify-content:space-between;align-items:center;gap:18px; }
+.streak-number { display:flex;flex-direction:column;gap:0;margin:0; }
+.streak-number strong { color:#18251d;font-size:76px;line-height:.94;letter-spacing:-5px; }
+.streak-number span { margin-top:8px;color:#40532b;font-size:9px;font-weight:900;letter-spacing:1.8px; }
+.streak-copy p { max-width:280px;margin:10px 0 0;color:#40532b;font-size:12px;line-height:1.5; }
+.streak-orbit { width:102px;height:102px;display:grid;place-items:center;flex:0 0 auto;border:1px solid #41562c77;border-radius:50%;box-shadow:0 0 0 12px #405d2515,0 0 0 24px #405d250d;color:#263b22;font-size:47px; }
+.streak-panel-bottom { padding-top:13px;border-top:1px solid #617d3c55;color:#4a6035;font-size:8px;font-weight:900;letter-spacing:1.1px; }
+.dashboard-focus { position:relative;min-height:230px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:25px 27px;border:1px solid #ffffff1c;border-radius:7px;background:#202d43; }
+.dashboard-focus .dashboard-kicker { color:#aeb9ca; }
+.focus-mark { height:37px;margin-top:8px;color:#9d8dff;font-family:Georgia,serif;font-size:65px;line-height:1; }
+.dashboard-focus p { position:relative;z-index:1;max-width:280px;margin:8px 0 19px;color:#f0f0f6;font-family:Georgia,serif;font-size:21px;line-height:1.35; }
+.focus-signoff { position:relative;z-index:1;color:#b7c0d0;font-size:8px;font-weight:800;letter-spacing:1px; }
+.focus-signoff b { margin-left:8px;color:#c8f36a; }
+.focus-lines { position:absolute;right:-35px;bottom:-85px;width:205px;height:205px;border:1px solid #9d8dff40;border-radius:50%;box-shadow:0 0 0 18px #9d8dff0b,0 0 0 38px #9d8dff08; }
+.dashboard-stat-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:13px 0;background:#ffffff20;border:1px solid #ffffff20; }
+.dashboard-stat { position:relative;min-height:144px;padding:20px 19px;border:0;border-radius:0;background:#19263a; }
+.dashboard-stat .metric-label { display:block;min-height:0;color:#a9b4c5;font-size:8px;font-weight:800;letter-spacing:1px; }
+.dashboard-stat strong { display:block;margin:15px 0 5px;color:#f5f5ef;font-size:36px;line-height:1;letter-spacing:-1.5px; }
+.dashboard-stat .metric-note { color:#9ba8b9;font-size:9px; }
+.stat-index { position:absolute;top:17px;right:18px;color:#9d8dff;font-size:17px; }
+.dashboard-stat:nth-child(2) .stat-index { color:#c8f36a; }
+.dashboard-stat:nth-child(3) .stat-index { color:#ffb68d; }
+.dashboard-stat:nth-child(4) .stat-index { color:#9d8dff; }
+.dashboard-insights { display:grid;grid-template-columns:1.05fr .95fr;gap:13px;margin-bottom:13px; }
+.dashboard-card { min-width:0;padding:23px;border:1px solid #ffffff1d;border-radius:7px;background:#19263a;color:#f2f3ef; }
+.dashboard-card-heading h3 { margin:7px 0 0;color:#f2f3ef;font-size:20px;letter-spacing:-.6px; }
+.dashboard-card .dashboard-kicker { color:#a7b4c6; }
+.weekly-total,.achievement-count,.path-card-note { color:#c8f36a;font-size:9px;font-weight:800;letter-spacing:.6px; }
+.weekly-chart { height:140px;gap:11px;margin-top:20px; }
+.week-bar-wrap { height:100px;padding:0 4px;border-radius:3px;background:#26354b; }
+.week-bar { max-width:28px;min-height:3px;border-radius:2px 2px 0 0;background:#8e83d9; }
+.week-bar.is-today { background:#c8f36a; }
+.week-day-label { color:#aab5c5;font-size:9px; }
+.week-day-count { color:#f0f1eb;font-size:9px; }
+.chart-caption { margin-top:13px;color:#9ba8b9;font-size:9px; }
+.achievement-list { gap:7px;margin-top:17px; }
+.achievement-item { padding:8px 10px;border:1px solid #ffffff12;border-radius:4px;background:#202e43;opacity:.55; }
+.achievement-item.is-earned { border-color:#c8f36a55;background:#263a3b;opacity:1; }
+.achievement-icon { border-radius:4px;background:#334057; }
+.achievement-copy strong { color:#f2f3ef;font-size:10px; }
+.achievement-copy small { color:#aab5c5;font-size:9px; }
+.achievement-status { color:#c8f36a; }
+.paths-card { margin-bottom:0; }
+.paths-card #path-progress-list { margin-top:18px; }
+.paths-card .path-progress-name span,.paths-card .path-progress-meta { color:#d4dbe4; }
+.paths-card .path-progress-track { background:#344157; }
+.paths-card .path-progress-track span { background:#c8f36a; }
+.privacy-note { margin:17px 0 0;color:#8f9bad;font-size:9px; }
+@media(max-width:760px) {
+ .progress-section.page-wrap { padding:48px 22px 52px; }
+ .dashboard-intro { align-items:flex-start;flex-direction:column; }
+ .dashboard-command-grid,.dashboard-insights { grid-template-columns:1fr; }
+ .dashboard-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:480px) {
+ .progress-section.page-wrap { padding:37px 16px 42px; }
+ .dashboard-topline { font-size:7px;letter-spacing:1px; }
+ .dashboard-edition { font-size:7px; }
+ .dashboard-intro { padding:28px 0 20px; }
+ .dashboard-intro h2 { font-size:37px; }
+ .dashboard-jump { width:100%;justify-content:space-between; }
+ .streak-panel { min-height:220px;padding:19px; }
+ .streak-number strong { font-size:67px; }
+ .streak-orbit { width:72px;height:72px;font-size:34px;box-shadow:0 0 0 8px #405d2515,0 0 0 16px #405d250d; }
+ .streak-panel-bottom { font-size:7px; }
+ .dashboard-focus { min-height:195px;padding:22px; }
+ .dashboard-focus p { font-size:20px; }
+ .dashboard-stat { min-height:126px;padding:15px 13px; }
+ .dashboard-stat strong { font-size:32px; }
+ .dashboard-stat .metric-label { font-size:7px; }
+ .dashboard-card { padding:17px; }
+ .dashboard-card-heading h3 { font-size:17px; }
+ .weekly-chart { gap:6px; }
+ .week-bar-wrap { padding:0 3px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .dashboard-jump,.week-bar { transition:none; }
+}
