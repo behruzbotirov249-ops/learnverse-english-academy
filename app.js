@@ -173,25 +173,7 @@ function loadProgress() {
 function saveProgress() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (error) { console.warn("Learnverse could not save progress:", error); }
   renderDashboard();
-renderWord();
-renderTopic();
-document.querySelector("#save-word").addEventListener("click", () => {
- const word=dailyWords[wordIndex];
- const index=savedWords.findIndex(item=>item.word===word.word);
- if(index>=0) savedWords.splice(index,1); else savedWords.push(word);
- try { localStorage.setItem(WORDS_KEY,JSON.stringify(savedWords)); } catch(error) { console.warn("Could not save phrasebook",error); }
- renderWord();
-});
-document.querySelector("#next-word").addEventListener("click",()=>{wordIndex=(wordIndex+1)%dailyWords.length;renderWord();});
-document.querySelector("#show-ideas").addEventListener("click",()=>{
- const panel=document.querySelector("#speaking-ideas");
- panel.hidden=!panel.hidden;
- document.querySelector("#show-ideas").textContent=panel.hidden?"Show speaking ideas":"Hide speaking ideas";
- document.querySelector("#show-ideas").setAttribute("aria-expanded",String(!panel.hidden));
-});
-document.querySelector("#new-topic").addEventListener("click",()=>{topicIndex=(topicIndex+1)%speakingTopics.length;renderTopic();});
 }
-
 function renderDashboard() {
   const answered = document.querySelector("#metric-answered");
   if (!answered) return;
@@ -353,3 +335,27 @@ nextButton.addEventListener("click", goToNextQuestion);
 renderPathCards();
 renderQuestion();
 renderDashboard();
+renderWord();
+renderTopic();
+document.querySelector("#save-word").addEventListener("click", () => {
+  const word = dailyWords[wordIndex];
+  const index = savedWords.findIndex(item => item.word === word.word);
+  if (index >= 0) savedWords.splice(index, 1);
+  else savedWords.push(word);
+  try { localStorage.setItem(WORDS_KEY, JSON.stringify(savedWords)); } catch (error) { console.warn("Could not save phrasebook", error); }
+  renderWord();
+});
+document.querySelector("#next-word").addEventListener("click", () => {
+  wordIndex = (wordIndex + 1) % dailyWords.length;
+  renderWord();
+});
+document.querySelector("#show-ideas").addEventListener("click", () => {
+  const panel = document.querySelector("#speaking-ideas");
+  panel.hidden = !panel.hidden;
+  document.querySelector("#show-ideas").textContent = panel.hidden ? "Show speaking ideas" : "Hide speaking ideas";
+  document.querySelector("#show-ideas").setAttribute("aria-expanded", String(!panel.hidden));
+});
+document.querySelector("#new-topic").addEventListener("click", () => {
+  topicIndex = (topicIndex + 1) % speakingTopics.length;
+  renderTopic();
+});
