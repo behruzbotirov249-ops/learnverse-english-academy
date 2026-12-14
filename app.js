@@ -103,6 +103,45 @@ const paths = {
   }
 };
 
+
+const dailyWords = [
+ {word:"Resilient",level:"B1 INTERMEDIATE",pronunciation:"/rɪˈzɪliənt/ · adjective",definition:"Able to recover quickly after difficulties.",example:"“She stayed resilient during a challenging semester.”"},
+ {word:"Articulate",level:"B2 UPPER-INTERMEDIATE",pronunciation:"/ɑːˈtɪkjələt/ · adjective",definition:"Able to express ideas clearly and effectively.",example:"“He is articulate when discussing complex topics.”"},
+ {word:"Enhance",level:"B2 UPPER-INTERMEDIATE",pronunciation:"/ɪnˈhɑːns/ · verb",definition:"To improve the quality, value or strength of something.",example:"“Reading widely can enhance your vocabulary.”"},
+ {word:"Convenient",level:"B1 INTERMEDIATE",pronunciation:"/kənˈviːniənt/ · adjective",definition:"Easy to use or suitable for your needs.",example:"“Online lessons are convenient for busy students.”"},
+ {word:"Substantial",level:"B2 UPPER-INTERMEDIATE",pronunciation:"/səbˈstænʃəl/ · adjective",definition:"Large in amount, value or importance.",example:"“The project made substantial progress this month.”"},
+ {word:"Acknowledge",level:"B2 UPPER-INTERMEDIATE",pronunciation:"/əkˈnɒlɪdʒ/ · verb",definition:"To accept or recognise that something is true or exists.",example:"“Good writers acknowledge different perspectives.”"}
+];
+const speakingTopics = [
+ "Describe a skill you would like to learn.",
+ "Talk about a person who has influenced your learning.",
+ "Describe a place where you feel focused and productive.",
+ "Talk about a book, podcast or video that taught you something.",
+ "Describe a time you solved a difficult problem."
+];
+let wordIndex = 0;
+let topicIndex = 0;
+const WORDS_KEY = "learnverse-saved-words-v1";
+function getSavedWords() { try { const value=JSON.parse(localStorage.getItem(WORDS_KEY)||"[]"); return Array.isArray(value)?value:[]; } catch { return []; } }
+let savedWords = getSavedWords();
+function renderWord() {
+ const word=dailyWords[wordIndex];
+ document.querySelector("#word-level").textContent=word.level;
+ document.querySelector("#daily-word").textContent=word.word;
+ document.querySelector("#word-pronunciation").textContent=word.pronunciation;
+ document.querySelector("#word-definition").textContent=word.definition;
+ document.querySelector("#word-example").textContent=word.example;
+ const saved=savedWords.some(item=>item.word===word.word);
+ document.querySelector("#save-word").textContent=saved?"✓ Saved to phrasebook":"＋ Save word";
+ document.querySelector("#saved-count").textContent=savedWords.length+" words in your phrasebook";
+}
+function renderTopic() {
+ document.querySelector("#speaking-topic").textContent=speakingTopics[topicIndex];
+ document.querySelector("#speaking-ideas").hidden=true;
+ document.querySelector("#show-ideas").textContent="Show speaking ideas";
+ document.querySelector("#show-ideas").setAttribute("aria-expanded","false");
+}
+
 const pathGrid = document.querySelector("#path-grid");
 const questionText = document.querySelector("#question-text");
 const lessonExample = document.querySelector("#lesson-example");
@@ -134,6 +173,23 @@ function loadProgress() {
 function saveProgress() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (error) { console.warn("Learnverse could not save progress:", error); }
   renderDashboard();
+renderWord();
+renderTopic();
+document.querySelector("#save-word").addEventListener("click", () => {
+ const word=dailyWords[wordIndex];
+ const index=savedWords.findIndex(item=>item.word===word.word);
+ if(index>=0) savedWords.splice(index,1); else savedWords.push(word);
+ try { localStorage.setItem(WORDS_KEY,JSON.stringify(savedWords)); } catch(error) { console.warn("Could not save phrasebook",error); }
+ renderWord();
+});
+document.querySelector("#next-word").addEventListener("click",()=>{wordIndex=(wordIndex+1)%dailyWords.length;renderWord();});
+document.querySelector("#show-ideas").addEventListener("click",()=>{
+ const panel=document.querySelector("#speaking-ideas");
+ panel.hidden=!panel.hidden;
+ document.querySelector("#show-ideas").textContent=panel.hidden?"Show speaking ideas":"Hide speaking ideas";
+ document.querySelector("#show-ideas").setAttribute("aria-expanded",String(!panel.hidden));
+});
+document.querySelector("#new-topic").addEventListener("click",()=>{topicIndex=(topicIndex+1)%speakingTopics.length;renderTopic();});
 }
 
 function renderDashboard() {
