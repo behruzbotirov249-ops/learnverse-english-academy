@@ -21,6 +21,7 @@
         <a href="#paths">Learning paths</a>
         <a href="#practice">Practice</a>
         <a href="#studio">Daily studio</a>
+        <a href="#lessons">Lesson library</a>
         <a href="#progress">Progress</a>
         <a href="#about">Our approach</a>
       </nav>
@@ -97,6 +98,37 @@
             <p class="saved-count">Plan · Speak · Reflect</p>
           </article>
         </div>
+      </section>
+
+
+      <section class="library-section page-wrap" id="lessons" aria-labelledby="lessons-title">
+        <div class="section-heading">
+          <div><div class="eyebrow">YOUR NEXT STEP STARTS HERE</div><h2 id="lessons-title">Explore the <span>lesson library.</span></h2></div>
+          <p>Find focused practice by learning path and level. Search for a skill you want to strengthen.</p>
+        </div>
+        <div class="library-tools" role="search">
+          <label class="library-search-label" for="lesson-search">Search lessons</label>
+          <input id="lesson-search" class="library-search" type="search" placeholder="Try “past simple” or “essay writing”" autocomplete="off">
+          <label class="sr-only" for="lesson-path-filter">Learning path</label>
+          <select id="lesson-path-filter" class="library-filter">
+            <option value="all">All learning paths</option>
+            <option value="general">General English</option>
+            <option value="academic">Academic English</option>
+            <option value="natural">Natural English</option>
+          </select>
+          <label class="sr-only" for="lesson-level-filter">Level</label>
+          <select id="lesson-level-filter" class="library-filter">
+            <option value="all">All levels</option>
+            <option value="A1">A1 Beginner</option>
+            <option value="A2">A2 Elementary</option>
+            <option value="B1">B1 Intermediate</option>
+            <option value="B2">B2 Upper-intermediate</option>
+            <option value="C1">C1 Advanced</option>
+          </select>
+        </div>
+        <p class="library-result-count" id="lesson-result-count" aria-live="polite">Showing all lessons</p>
+        <div class="lesson-grid" id="lesson-grid"></div>
+        <p class="library-empty" id="lesson-empty" hidden>No lessons match your search. Try another keyword or filter.</p>
       </section>
 
       <section class="progress-section page-wrap" id="progress" aria-labelledby="progress-title">
