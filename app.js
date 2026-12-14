@@ -171,6 +171,7 @@ function renderPathCards() {
 function selectPath(pathId) {
   activePath = pathId;
   questionIndex = 0;
+  correctInSet = 0;
   renderPathCards();
   renderQuestion();
   document.querySelector("#practice-title").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -295,3 +296,4 @@ checkButton.addEventListener("click", checkAnswer);
 nextButton.addEventListener("click", goToNextQuestion);
 renderPathCards();
 renderQuestion();
+renderDashboard();
