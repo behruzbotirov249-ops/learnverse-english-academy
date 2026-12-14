@@ -119,6 +119,36 @@ let activePath = "general";
 let questionIndex = 0;
 let selectedAnswer = "";
 let hasAnswered = false;
+let isComplete = false;
+let correctInSet = 0;
+const STORAGE_KEY = "learnverse-progress-v1";
+let progress = loadProgress();
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    return { answered: Number(saved.answered) || 0, correct: Number(saved.correct) || 0, completed: Number(saved.completed) || 0, paths: saved.paths && typeof saved.paths === "object" ? saved.paths : {} };
+  } catch { return { answered: 0, correct: 0, completed: 0, paths: {} }; }
+}
+
+function saveProgress() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (error) { console.warn("Learnverse could not save progress:", error); }
+  renderDashboard();
+}
+
+function renderDashboard() {
+  const answered = document.querySelector("#metric-answered");
+  if (!answered) return;
+  answered.textContent = progress.answered;
+  document.querySelector("#metric-correct").textContent = progress.correct;
+  document.querySelector("#metric-completed").textContent = progress.completed;
+  const list = document.querySelector("#path-progress-list");
+  list.innerHTML = Object.entries(paths).map(([id, path]) => {
+    const item = progress.paths[id] || { answered: 0, correct: 0, completed: 0 };
+    const accuracy = item.answered ? Math.round((item.correct / item.answered) * 100) : 0;
+    return `<div class="path-progress-row"><div class="path-progress-name"><span>${escapeHtml(path.name)}</span><strong>${item.completed} sets</strong></div><div class="path-progress-track"><span style="width:${accuracy}%"></span></div><div class="path-progress-meta"><span>${item.answered} questions answered</span><span>${accuracy}% accuracy</span></div></div>`;
+  }).join("");
+}
 
 function renderPathCards() {
   pathGrid.innerHTML = Object.entries(paths).map(([id, path]) => `
@@ -221,16 +251,34 @@ function checkAnswer() {
 
 function goToNextQuestion() {
   const path = paths[activePath];
+  if (isComplete) {
+    questionIndex = 0;
+    correctInSet = 0;
+    renderQuestion();
+    nextButton.textContent = "Next question →";
+    return;
+  }
   if (questionIndex < path.exercises.length - 1) {
     questionIndex += 1;
     renderQuestion();
     return;
   }
-  questionIndex = 0;
-  renderQuestion();
+  isComplete = true;
+  progress.completed += 1;
+  const pathProgress = progress.paths[activePath] || { answered: 0, correct: 0, completed: 0 };
+  pathProgress.completed += 1;
+  progress.paths[activePath] = pathProgress;
+  saveProgress();
+  questionCount.textContent = "DONE";
+  progressFill.style.width = "100%";
+  questionText.textContent = "You’ve completed this practice set!";
+  answerArea.innerHTML = "";
   feedback.hidden = false;
   feedback.className = "feedback feedback-correct";
-  feedback.innerHTML = "<strong>Practice complete—nice work!</strong>You’ve finished this set. Take another round to make these ideas stick.";
+  feedback.innerHTML = `<strong>Well done! ${correctInSet} of ${path.exercises.length} correct.</strong>Your progress has been saved on this device. Review the explanations or start another round when you’re ready.`;
+  checkButton.hidden = true;
+  nextButton.hidden = false;
+  nextButton.textContent = "Practice again →";
 }
 
 function escapeHtml(value) {
