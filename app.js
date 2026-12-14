@@ -372,6 +372,41 @@ const lessonLibrary = [
   {title:"Natural ways to agree and disagree",path:"natural",level:"B1",skill:"Speaking",description:"Respond tactfully and keep a conversation moving with natural expressions."},
   {title:"Idioms in context",path:"natural",level:"C1",skill:"Vocabulary",description:"Interpret figurative expressions and decide when they sound appropriate."}
 ];
+const lessonDetails = [{"title":"Present simple for everyday routines","objective":"Describe habits, routines and facts using the present simple.","explanation":"Use the base form of most verbs with I, you, we and they. Add -s or -es with he, she and it. For negatives, use do not / does not + base verb. For questions, use Do / Does + subject + base verb.","examples":["I study English every evening.","She works at a university.","Do they take the bus?","He doesn't drink coffee."],"question":"Choose the correct sentence.","options":["She study every day.","She studies every day.","She studying every day."],"answer":1,"feedback":"With he, she or it, add -s or -es to the verb in the present simple."},{"title":"Asking questions politely","objective":"Make polite requests and questions in everyday situations.","explanation":"Could you…? and Would you mind…? make requests sound more considerate. Use Could you + base verb. Use Would you mind + verb-ing.","examples":["Could you help me with this form?","Would you mind opening the window?","Could you tell me where the station is?"],"question":"Which request is the most polite?","options":["Give me your pen.","Could you lend me your pen, please?","You lend pen?"],"answer":1,"feedback":"Could you…? softens a request and please adds a friendly, polite tone."},{"title":"Past simple: regular and irregular verbs","objective":"Talk about completed events in the past.","explanation":"Use the past simple for finished actions at a past time. Regular verbs usually take -ed. Irregular verbs change form, such as go → went and see → saw. In negatives and questions, use did + base verb.","examples":["We visited our grandparents yesterday.","I went to the library last night.","Did you finish the assignment?","She didn't see the message."],"question":"Complete the sentence: Yesterday, I ___ to class.","options":["go","went","gone"],"answer":1,"feedback":"Went is the past simple form of go. After did or didn't, use the base form go."},{"title":"Building a clear academic paragraph","objective":"Organise one main idea with explanation and supporting evidence.","explanation":"A focused academic paragraph usually begins with a topic sentence. Follow it with explanation and evidence, then connect the details back to the main idea. Keep one central point per paragraph.","examples":["Topic sentence: Regular reading can support vocabulary development.","Explanation: It exposes learners to words in meaningful contexts.","Evidence: Learners meet words repeatedly across different texts.","Link: This repeated exposure can strengthen word knowledge."],"question":"Which sentence is the strongest topic sentence?","options":["There are many books in the world.","Regular feedback can improve students' writing development.","I like writing and my teacher is nice."],"answer":1,"feedback":"A strong topic sentence introduces one clear, focused idea that the rest of the paragraph can develop."},{"title":"Hedging language in academic writing","objective":"Express claims cautiously when evidence is limited or uncertain.","explanation":"Hedging avoids making claims stronger than the evidence allows. Common forms include may, might, appears to, suggests and is likely to. Choose a level of caution that matches your evidence.","examples":["The findings suggest that sleep may influence memory.","This approach appears to improve participation.","The results might be explained by several factors."],"question":"Which sentence uses appropriate academic hedging?","options":["This proves that every student learns in the same way.","The results suggest that the strategy may be useful.","This is definitely true for all people."],"answer":1,"feedback":"Suggest and may signal a measured interpretation rather than an absolute claim."},{"title":"Comparing information in a report","objective":"Describe similarities and differences accurately in a short report.","explanation":"Use comparative forms to compare two items: higher than, lower than, more common than. Use whereas or while to contrast information. Support comparisons with the figures or details provided.","examples":["Online enrolment was higher than campus enrolment.","Group A increased, whereas Group B remained stable.","Both groups showed a similar pattern."],"question":"Choose the best connector: Sales rose in May, ___ production remained stable.","options":["whereas","because","therefore"],"answer":0,"feedback":"Whereas introduces a contrast between two pieces of information."},{"title":"Everyday phrasal verbs","objective":"Understand common verb + particle combinations in context.","explanation":"A phrasal verb combines a verb with an adverb or preposition. Its meaning may differ from the main verb alone. Learn it in a sentence and notice whether the object can go between the verb and particle.","examples":["I need to find out what time the shop closes.","Please turn off the lights.","We ran into an old friend yesterday."],"question":"What does “find out” mean?","options":["Discover or learn information","Lose something","Leave a place"],"answer":0,"feedback":"Find out means to discover information or learn a fact."},{"title":"Natural ways to agree and disagree","objective":"Respond to opinions politely and keep a conversation moving.","explanation":"To agree, try I see what you mean or That's a good point. To disagree softly, use I’m not sure I agree or I see it a little differently. Add a reason to make your response constructive.","examples":["I completely agree with that idea.","That's a good point, especially because…","I see it a little differently. I think…"],"question":"Which response disagrees politely?","options":["That's nonsense.","I see your point, but I have a different view.","You're completely wrong."],"answer":1,"feedback":"I see your point acknowledges the other person's idea before presenting a different view."},{"title":"Idioms in context","objective":"Interpret figurative expressions and recognise suitable contexts.","explanation":"Idioms have meanings that are not always predictable from their individual words. Context helps you interpret them. Some idioms are informal, so consider the audience and situation before using them.","examples":["“Once in a blue moon” means very rarely.","“On the same page” means sharing the same understanding.","“A piece of cake” means very easy."],"question":"If someone says the task was “a piece of cake”, what do they mean?","options":["It was delicious.","It was very easy.","It took a long time."],"answer":1,"feedback":"A piece of cake is an informal idiom meaning something is very easy."}];
+const LESSONS_COMPLETED_KEY = "learnverse-completed-lessons-v1";
+function getCompletedLessons() { try { const saved = JSON.parse(localStorage.getItem(LESSONS_COMPLETED_KEY) || "[]"); return Array.isArray(saved) ? saved : []; } catch { return []; } }
+let completedLessons = getCompletedLessons();
+function openLesson(title) {
+  const lesson = lessonDetails.find(item => item.title === title);
+  if (!lesson) return;
+  const view = document.querySelector("#lesson-view");
+  const content = document.querySelector("#lesson-detail-content");
+  content.innerHTML = `<div class="lesson-card-meta"><span>LESSON · ${escapeHtml(paths[lessonLibrary.find(item => item.title === title).path].name.toUpperCase())}</span><span>STEP-BY-STEP LEARNING</span></div>
+    <h2 id="lesson-view-title">${escapeHtml(lesson.title)}</h2>
+    <p class="lesson-objective"><strong>Learning objective:</strong> ${escapeHtml(lesson.objective)}</p>
+    <h3>Understand the idea</h3><p class="lesson-explanation">${escapeHtml(lesson.explanation)}</p>
+    <h3>Examples in context</h3><ul class="lesson-example-list">${lesson.examples.map(example => `<li>${escapeHtml(example)}</li>`).join("")}</ul>
+    <div class="lesson-check"><h3>Check your understanding</h3><p>${escapeHtml(lesson.question)}</p><div class="lesson-answers" role="group" aria-label="Lesson answer options">${lesson.options.map((option,index)=>`<button class="lesson-answer" type="button" data-lesson-answer="${index}" aria-pressed="false">${String.fromCharCode(65+index)}. ${escapeHtml(option)}</button>`).join("")}</div><div class="lesson-feedback" id="lesson-feedback" role="status" aria-live="polite" hidden></div><button class="lesson-complete" id="lesson-complete" type="button" disabled>Complete lesson</button></div>`;
+  view.hidden = false;
+  view.scrollIntoView({behavior:"smooth",block:"start"});
+  content.querySelectorAll("[data-lesson-answer]").forEach(button=>button.addEventListener("click",()=>{
+    const feedback=document.querySelector("#lesson-feedback");
+    const correct=Number(button.dataset.lessonAnswer)===lesson.answer;
+    content.querySelectorAll("[data-lesson-answer]").forEach(option=>{option.disabled=true;if(Number(option.dataset.lessonAnswer)===lesson.answer)option.setAttribute("aria-pressed","true");});
+    feedback.hidden=false;
+    feedback.textContent=correct ? "Correct! "+lesson.feedback : "Not quite. "+lesson.feedback;
+    document.querySelector("#lesson-complete").disabled=!correct;
+  }));
+  document.querySelector("#lesson-complete").addEventListener("click",()=>{
+    if(!completedLessons.includes(title)) completedLessons.push(title);
+    try { localStorage.setItem(LESSONS_COMPLETED_KEY,JSON.stringify(completedLessons)); } catch(error) { console.warn("Could not save lesson completion",error); }
+    document.querySelector("#lesson-complete").textContent="✓ Lesson completed";
+    document.querySelector("#lesson-complete").disabled=true;
+    renderLessonLibrary();
+  });
+}
+function closeLesson() { document.querySelector("#lesson-view").hidden=true; }
+
 function renderLessonLibrary() {
   const search = document.querySelector("#lesson-search");
   const pathFilter = document.querySelector("#lesson-path-filter");
@@ -391,13 +426,13 @@ function renderLessonLibrary() {
       <div class="lesson-card-meta"><span>${escapeHtml(pathName.toUpperCase())}</span><span>${escapeHtml(lesson.level)} · ${escapeHtml(lesson.skill.toUpperCase())}</span></div>
       <h3>${escapeHtml(lesson.title)}</h3>
       <p>${escapeHtml(lesson.description)}</p>
-      <div class="lesson-card-footer"><span>${escapeHtml(lesson.level)} level</span><button class="lesson-start" type="button" data-lesson-path="${lesson.path}">Try practice ↗</button></div>
+      <div class="lesson-card-footer"><span>${escapeHtml(lesson.level)} level</span><button class="lesson-start" type="button" data-lesson-title="${escapeAttribute(lesson.title)}">${completedLessons.includes(lesson.title) ? "Review lesson ↗" : "Open lesson ↗"}</button></div>
     </article>`;
   }).join("");
   document.querySelector("#lesson-result-count").textContent = `Showing ${filtered.length} of ${lessonLibrary.length} lessons`;
   document.querySelector("#lesson-empty").hidden = filtered.length !== 0;
-  grid.querySelectorAll("[data-lesson-path]").forEach(button => {
-    button.addEventListener("click", () => selectPath(button.dataset.lessonPath));
+  grid.querySelectorAll("[data-lesson-title]").forEach(button => {
+    button.addEventListener("click", () => openLesson(button.dataset.lessonTitle));
   });
 }
 
@@ -405,3 +440,6 @@ document.querySelector("#lesson-search").addEventListener("input", renderLessonL
 document.querySelector("#lesson-path-filter").addEventListener("change", renderLessonLibrary);
 document.querySelector("#lesson-level-filter").addEventListener("change", renderLessonLibrary);
 renderLessonLibrary();
+
+document.querySelector("#lesson-close").addEventListener("click", closeLesson);
+document.addEventListener("keydown", event => { if(event.key==="Escape") closeLesson(); });
